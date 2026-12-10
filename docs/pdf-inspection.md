@@ -119,5 +119,20 @@ selected font must support the full value and allow PDF embedding. Omit
 compatible font automatically. Checkbox values use the inspected `onValue` or
 `Off`.
 
+## Reading bookmarks
+
+`pdf_read_bookmarks` returns the outline tree without modifying the file.
+
+```json
+{
+  "inputPath": "C:\\Documents\\source.pdf"
+}
+```
+
+Each entry has `title`, a 1-based `page` (or `null` when the bookmark uses a
+non-page destination), `depth`, the `indexPath` used by the editor sidebar, and
+nested `children`. `bookmarkCount` totals every level, and `bookmarks` is empty
+when the document has no outline.
+
 Run `python tests/McpInspection/run.py` after a Release/x64 build for headless
 MCP integration checks. The script accepts an optional executable path.

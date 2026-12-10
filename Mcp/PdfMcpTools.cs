@@ -146,6 +146,8 @@ internal static partial class PdfMcpTools
                     description = "text: normalized text; structured: add positioned text spans and inferred LaTeX; raw: decoded characters in content-stream order; diagnostic: add raw text, glyph codes, PUA code points and font metadata." }),
                 ("layout", new { type = "string", @enum = new[] { "auto", "single", "two-column" }, @default = "auto",
                     description = "For normalized text, auto detects two columns per page; single uses line order; two-column forces a split if detection fails. Raw text always uses content-stream order." })));
+        Add("pdf_read_bookmarks", "Read the outline hierarchy with titles, 1-based pages, depth and index paths. page is null when a bookmark has no page destination. Empty when the document has no outline.", new[] { "inputPath" }, true,
+            Input);
         Add("pdf_add_text", "Add Unicode text at x/y (default 0/0).", new[] { "inputPath", "outputPath", "text" }, false,
             Input, Output, TextStyle, Fields(("page", Page), ("text", Text), ("x", Number), ("y", Number)));
         Add("pdf_edit_text", "Edit a text block or replace a literal substring. Empty text deletes the block.", new[] { "inputPath", "outputPath", "objectId" }, false,
@@ -249,6 +251,7 @@ internal static partial class PdfMcpTools
         if (name == "pdf_vlm_ocr") return await RenderVlmOcrAsync(a, bytes, revision, cancellation);
         if (name == "pdf_vlm_ocr_apply") return await ApplyVlmOcrAsync(a, bytes, revision, inputPath, destinationVersion, cancellation);
         if (name == "pdf_read") return await Task.Run(() => PdfMcpReader.Read(a, bytes, revision, cancellation), cancellation);
+        if (name == "pdf_read_bookmarks") return await ReadBookmarksAsync(a, bytes, revision, cancellation);
         if (name is "pdf_to_images" or "pdf_extract_images")
         {
             string parent = a.Path("outputFolder");
